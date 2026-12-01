@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Álvaro Moreira — Projetos</title>
+<meta property="og:title" content="Álvaro Moreira — Meus trabalhos">
+<meta property="og:description" content="Medição digital de obras e Max OS: sistemas que concebi e implantei na operação de uma fabricante de esquadrias de alto padrão.">
+<meta name="description" content="Portfólio de Álvaro Moreira: medição digital de obras e Max OS, a central de gestão de obras.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg2: #0E2142; --b300: #3B82D4; --b400: #2563B0; --b200: #93C5FD; --b100: #DBEAFE;
+    --t1: #fff; --t2: rgba(255,255,255,.76); --t3: rgba(255,255,255,.5);
+    --glass: rgba(255,255,255,.05); --line: rgba(255,255,255,.1);
+    --ink: #0F1F3A; --ink2: #475569; --ink3: #8A97AB;
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Montserrat', sans-serif; font-size: 15px; line-height: 1.6; color: var(--t1);
+         background: linear-gradient(160deg, #0A1628 0%, #0D2144 45%, #0F2A55 100%) fixed; -webkit-font-smoothing: antialiased; }
+  img { display: block; max-width: 100%; }
+  button { font-family: inherit; }
+  svg.ic { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+  :focus-visible { outline: 2px solid var(--b200); outline-offset: 3px; border-radius: 6px; }
+
+  /* ── sidebar (right) ── */
+  .sidebar { position: fixed; right: 0; top: 0; width: 230px; height: 100vh; background: rgba(8,17,34,.92); backdrop-filter: blur(12px); border-left: 1px solid var(--line); padding: 28px 0; z-index: 50; overflow-y: auto; }
+  .sb-logo { padding: 0 24px 20px; border-bottom: 1px solid var(--line); margin-bottom: 10px; }
+  .sb-logo b { display: block; font-size: 13px; font-weight: 800; letter-spacing: .1em; color: var(--b200); text-transform: uppercase; }
+  .sb-logo span { font-size: 10.5px; color: var(--t3); }
+  .sb-sec { padding: 14px 24px 4px; font-size: 9.5px; font-weight: 700; letter-spacing: .16em; color: var(--b300); text-transform: uppercase; }
+  .nav-item { display: block; padding: 7px 24px; font-size: 12px; font-weight: 500; color: var(--t3); text-decoration: none; border-left: 2px solid transparent; transition: color .2s, background .2s; }
+  .nav-item:hover { color: var(--t1); background: rgba(255,255,255,.04); }
+  .nav-item.active { color: var(--b200); border-left-color: var(--b300); background: rgba(59,130,212,.1); }
+  .topbar { display: none; }
+  .main { margin-right: 230px; }
+
+  /* ── slides ── */
+  .slide { min-height: 100vh; padding: 72px 64px; display: flex; flex-direction: column; justify-content: center; position: relative; border-bottom: 1px solid rgba(255,255,255,.04); }
+  .wrap { max-width: 1020px; width: 100%; }
+  .page-badge { position: absolute; bottom: 22px; right: 32px; font-size: 10px; font-weight: 600; letter-spacing: .1em; color: rgba(255,255,255,.18); text-transform: uppercase; }
+  .eyebrow { font-size: 10.5px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--b300); margin-bottom: 10px; }
+  .h1 { font-family: 'Lora', serif; font-size: 40px; font-weight: 600; line-height: 1.1; }
+  .h2 { font-family: 'Lora', serif; font-size: 30px; font-weight: 600; line-height: 1.2; }
+  .h1 span, .h2 span { color: var(--b300); }
+  .lead { color: var(--t2); max-width: 680px; margin-top: 10px; font-size: 15px; }
+  .note { font-size: 11.5px; color: var(--t3); margin-top: 14px; }
+
+  /* home */
+  #inicio { justify-content: flex-start; padding-top: 48px; }
+  .intro { display: flex; align-items: center; gap: 18px; }
+  .avatar { flex: none; width: 84px; height: 84px; border-radius: 50%; background: #E9EEF5; display: grid; place-items: center; font-weight: 800; font-size: 20px; border: 3px solid rgba(255,255,255,.2); overflow: hidden; }
+  .avatar img { width: 100%; height: 100%; object-fit: cover; }
+  .picks { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 28px; }
+  .cvs { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+  .cvbtn { display: inline-flex; align-items: center; gap: 9px; font-size: 12.5px; font-weight: 600; color: var(--b100); text-decoration: none; background: rgba(255,255,255,.06); border: 1px solid var(--line); border-radius: 999px; padding: 8px 15px; transition: background .2s, border-color .2s; }
+  .cvbtn:hover { background: rgba(59,130,212,.2); border-color: rgba(147,197,253,.45); }
+  .cvbtn svg.ic { width: 17px; height: 17px; color: var(--b200); }
+  .cvbtn small { color: var(--t3); font-weight: 500; }
+  .pick { display: grid; grid-template-rows: auto 1fr; text-decoration: none; color: inherit; border-radius: 16px; overflow: hidden; background: var(--glass); border: 1px solid var(--line); transition: transform .25s, border-color .25s; }
+  .pick:hover { transform: translateY(-4px); border-color: rgba(147,197,253,.45); }
+  .pick img { width: 100%; aspect-ratio: 16/8.5; object-fit: cover; object-position: left top; background: #fff; }
+  .pick div { padding: 16px 18px 18px; }
+  .pick small { font-size: 10.5px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--b200); }
+  .pick b { display: block; font-family: 'Lora', serif; font-weight: 600; font-size: 20px; line-height: 1.25; margin: 4px 0 6px; }
+  .pick p { font-size: 13px; color: var(--t2); }
+  .pick .go { display: inline-block; margin-top: 10px; font-size: 12px; font-weight: 700; color: var(--b200); }
+
+  /* resumo em abas */
+  .tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 28px; }
+  .tab { display: flex; align-items: center; gap: 12px; text-align: left; cursor: pointer; padding: 14px 16px; border-radius: 14px; background: var(--glass); border: 1px solid var(--line); color: var(--t2); transition: all .2s; }
+  .tab .num { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: rgba(59,130,212,.2); color: var(--b200); flex: none; }
+  .tab small { display: block; font-size: 10px; font-weight: 700; letter-spacing: .14em; color: var(--t3); }
+  .tab b { display: block; font-size: 15px; color: var(--t1); }
+  .tab:hover { border-color: rgba(147,197,253,.4); }
+  .tab.on { background: #fff; border-color: #fff; color: var(--ink); }
+  .tab.on .num { background: var(--b400); color: #fff; }
+  .tab.on small { color: var(--b400); }
+  .tab.on b { color: var(--ink); }
+  .tabpanel { margin-top: 14px; padding: 24px 26px; border-radius: 16px; background: rgba(255,255,255,.06); border: 1px solid var(--line); display: flex; gap: 18px; align-items: flex-start; min-height: 120px; }
+  .tabpanel .big { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 14px; background: rgba(59,130,212,.2); color: var(--b200); flex: none; }
+  .tabpanel .big svg.ic { width: 24px; height: 24px; }
+  .tabpanel h4 { font-family: 'Lora', serif; font-weight: 600; font-size: 18px; margin-bottom: 4px; }
+  .tabpanel p { font-size: 15px; color: var(--t2); max-width: 720px; }
+  .tabpanel .next { margin-top: 10px; font: 700 12.5px 'Montserrat', sans-serif; color: var(--b200); background: none; border: 0; cursor: pointer; padding: 0; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 26px; }
+  .stat { padding: 16px 18px; border-left: 3px solid var(--b300); }
+  .stat strong { display: block; font-family: 'Lora', serif; font-size: 36px; font-weight: 600; line-height: 1; color: #fff; }
+  .stat strong em { font-style: normal; color: var(--b300); }
+  .stat span { display: block; font-size: 13px; color: var(--t2); margin-top: 8px; }
+
+  /* contexto */
+  .ctx { display: grid; grid-template-columns: 1.15fr 1fr; gap: 36px; align-items: center; margin-top: 22px; }
+  .ctx p { color: var(--t2); font-size: 15px; }
+  .ctx p + p { margin-top: 12px; }
+  .thumbs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .thumbs figure { border-radius: 12px; overflow: hidden; aspect-ratio: 3/4; position: relative; border: 1px solid var(--line); }
+  .thumbs img { width: 100%; height: 100%; object-fit: cover; }
+  .thumbs figcaption { position: absolute; inset: auto 0 0; padding: 18px 8px 6px; font-size: 10.5px; font-weight: 600; background: linear-gradient(transparent, rgba(10,22,40,.85)); }
+  .obra-tag { display: inline-flex; align-items: center; gap: 10px; margin-top: 24px; font-size: 13px; color: var(--t2); background: rgba(255,255,255,.06); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; }
+  .obra-tag b { color: #fff; }
+
+  /* prints (white highlight cards) */
+  .badge { display: inline-flex; align-items: center; gap: 7px; font-size: 11px; font-weight: 600; color: var(--b100); background: rgba(255,255,255,.06); border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; margin-top: 12px; }
+  .badge::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: #34D399; box-shadow: 0 0 8px #34D399; }
+  .shots { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 20px; }
+  .shot { background: #fff; color: var(--ink); border-radius: 14px; overflow: hidden; }
+  .shot button { display: block; width: 100%; border: 0; padding: 0; cursor: zoom-in; background: #EEF2F8; }
+  .shot img { width: 100%; aspect-ratio: 16/9; object-fit: cover; object-position: top center; transition: transform .4s; }
+  .shot:hover img { transform: scale(1.03); }
+  .shot div { padding: 12px 16px 14px; }
+  .shot h5 { font-size: 14px; font-weight: 700; }
+  .shot h5 i { font-style: normal; color: var(--b400); margin-right: 6px; }
+  .shot p { font-size: 12.5px; color: var(--ink2); margin-top: 2px; }
+
+  /* demo */
+  .demo { display: grid; grid-template-columns: 1.1fr 1fr; gap: 26px; align-items: center; margin-top: 20px; background: var(--glass); border: 1px solid var(--line); border-radius: 18px; padding: 24px; }
+  .demo svg { width: 100%; height: auto; }
+  .legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: 11px; color: var(--t3); margin-top: 6px; }
+  .legend span::before { content: ''; display: inline-block; width: 18px; border-top: 2px dashed var(--b200); vertical-align: middle; margin-right: 6px; }
+  .legend span.m::before { border-top: 3px solid #34D399; }
+  .proj { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .kv { background: rgba(255,255,255,.06); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; }
+  .kv small { display: block; font-size: 10px; font-weight: 700; letter-spacing: .12em; color: var(--t3); text-transform: uppercase; }
+  .kv strong { font-size: 17px; font-weight: 800; }
+  .kv em { font-style: normal; font-size: 11px; color: var(--t3); }
+  .field { margin-top: 14px; }
+  .field label { display: flex; justify-content: space-between; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--b200); margin-bottom: 6px; }
+  .field .row { display: flex; gap: 10px; align-items: center; }
+  .field input[type=range] { flex: 1; accent-color: var(--b300); }
+  .field input[type=number] { width: 92px; font: 700 17px 'Montserrat', sans-serif; color: #fff; background: rgba(255,255,255,.08); border: 1px solid rgba(147,197,253,.35); border-radius: 10px; padding: 7px 10px; text-align: right; }
+  .presets { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+  .chipbtn { font: 600 12px 'Montserrat', sans-serif; color: var(--b100); background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.16); border-radius: 999px; padding: 7px 13px; cursor: pointer; }
+  .chipbtn:hover { background: rgba(59,130,212,.25); }
+  .verdict { border-radius: 14px; padding: 14px 16px; border: 1px solid; margin-top: 14px; }
+  .verdict.ok { background: rgba(16,185,129,.14); border-color: rgba(52,211,153,.45); }
+  .verdict.warn { background: rgba(217,119,6,.16); border-color: rgba(251,191,36,.5); }
+  .verdict b { display: block; font-size: 15px; }
+  .verdict.ok b { color: #6EE7B7; }
+  .verdict.warn b { color: #FCD34D; }
+  .verdict p, .verdict li { font-size: 12.5px; color: var(--t2); }
+  .verdict ul { list-style: none; margin-top: 6px; }
+
+  /* process line */
+  .line { display: grid; grid-template-columns: repeat(6, 1fr); margin-top: 34px; position: relative; }
+  .line::before { content: ''; position: absolute; top: 19px; left: 8%; right: 8%; height: 2px; background: linear-gradient(90deg, var(--b400), var(--b200)); opacity: .6; }
+  .line div { position: relative; text-align: center; padding: 0 8px; }
+  .line i { display: grid; place-items: center; width: 40px; height: 40px; margin: 0 auto 12px; border-radius: 50%; background: var(--bg2); border: 2px solid var(--b300); font-style: normal; font-size: 14px; font-weight: 800; color: var(--b200); }
+  .line div.key i { background: var(--b400); border-color: var(--b200); color: #fff; }
+  .line b { display: block; font-size: 13.5px; line-height: 1.3; }
+  .line span { display: block; font-size: 12px; color: var(--t3); margin-top: 4px; line-height: 1.45; }
+  .sub-title { font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--b200); margin: 54px 0 16px; padding-top: 22px; border-top: 1px solid var(--line); }
+  .roda { list-style: none; display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; margin-top: 30px; }
+  .roda li { position: relative; padding: 20px 18px; border-radius: 14px; background: rgba(255,255,255,.045); border: 1px solid var(--line); }
+  .roda li:not(:last-child)::after { content: ""; position: absolute; top: 38px; right: -14px; width: 10px; height: 10px; border-top: 2px solid var(--b300); border-right: 2px solid var(--b300); transform: rotate(45deg); }
+  .roda .gi { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: rgba(59,130,212,.2); color: var(--b200); margin-bottom: 14px; }
+  .roda small { display: block; font-size: 10.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--b300); margin-bottom: 4px; }
+  .roda b { display: block; font-family: 'Lora', serif; font-weight: 600; font-size: 18px; line-height: 1.2; margin-bottom: 8px; }
+  .roda p { font-size: 13px; color: var(--t2); line-height: 1.55; }
+  .roda-loop { display: flex; align-items: center; gap: 14px; margin-top: 20px; padding: 16px 20px; border-radius: 14px; border: 1px dashed rgba(147,197,253,.35); color: var(--t2); font-size: 14px; line-height: 1.55; }
+  .roda-loop .ic { width: 26px; height: 26px; color: var(--b200); flex: none; }
+  .roda-loop b { color: #fff; }
+  .gains { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; list-style: none; }
+  .gains li { display: flex; gap: 16px; align-items: flex-start; padding: 20px 22px; border-radius: 14px; background: rgba(255,255,255,.045); border: 1px solid var(--line); }
+  .gains .gi { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 12px; background: rgba(59,130,212,.2); color: var(--b200); flex: none; }
+  .gains b { display: block; font-size: 15px; margin-bottom: 4px; }
+  .gains span { display: block; font-size: 13.5px; color: var(--t2); line-height: 1.55; }
+
+  /* Max OS: funnel + viewer in one */
+  .funnel { display: grid; grid-template-columns: repeat(9, 1fr); align-items: start; margin-top: 24px; position: relative; }
+  .funnel::before { content: ''; position: absolute; top: 19px; left: 6%; right: 6%; height: 2px; background: linear-gradient(90deg, var(--b400), var(--b200)); opacity: .5; }
+  .fstep { position: relative; display: block; width: 100%; text-align: center; padding: 0 4px; background: none; border: 0; color: inherit; font: inherit; line-height: 1.6; }
+  .fstep i { display: grid; place-items: center; width: 40px; height: 40px; margin: 0 auto 10px; border-radius: 50%; background: var(--bg2); border: 2px solid rgba(147,197,253,.35); font-style: normal; font-size: 14px; font-weight: 800; color: var(--t3); transition: all .2s; }
+  .fstep b { display: block; font-size: 12.5px; line-height: 1.3; color: var(--t3); }
+  .fstep.has { cursor: pointer; }
+  .fstep.has i { border-color: var(--b300); color: var(--b200); }
+  .fstep.has b { color: var(--t1); }
+  .fstep.has:hover i { background: rgba(59,130,212,.3); }
+  .fstep.on i { background: #fff; border-color: #fff; color: var(--b400); box-shadow: 0 0 0 6px rgba(147,197,253,.25); }
+  .fstep.on b { color: var(--b200); }
+  .fstep small { display: block; font-size: 10.5px; color: var(--t3); margin-top: 2px; }
+  .screen { margin-top: 18px; background: #fff; color: var(--ink); border-radius: 14px; overflow: hidden; }
+  .bar { display: flex; align-items: center; gap: 6px; padding: 9px 14px; background: #F4F7FB; border-bottom: 1px solid #E3E9F2; font-size: 11.5px; color: var(--ink3); }
+  .bar i { width: 9px; height: 9px; border-radius: 50%; background: #D5DDE9; }
+  .bar span { margin-left: 8px; flex: 1; }
+  .bar button { font: 600 12px 'Montserrat', sans-serif; color: var(--b400); background: none; border: 0; cursor: pointer; padding: 0 4px; }
+  .bar button:disabled { color: #C2CBD8; cursor: default; }
+  .screen-img { display: grid; place-items: center; background: #EEF2F8; height: 400px; cursor: zoom-in; border: 0; width: 100%; padding: 14px; overflow: hidden; }
+  .screen-img img { max-width: 100%; max-height: 372px; width: auto; height: auto; object-fit: contain; border-radius: 6px; box-shadow: 0 6px 18px -8px rgba(15,31,58,.35); }
+  .info { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid #E3E9F2; }
+  .info > div { display: flex; gap: 12px; padding: 18px 20px; }
+  .info > div + div { border-left: 1px solid #E3E9F2; }
+  .info .ii { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 10px; background: #EAF2FD; color: var(--b400); flex: none; }
+  .info h6 { font-size: 10.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--b400); margin-bottom: 3px; }
+  .info p { font-size: 13px; color: var(--ink2); line-height: 1.5; }
+
+  /* contact */
+  .contact { text-align: center; align-items: center; min-height: 70vh; }
+  .contact .links { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 22px; }
+  .contact .links a { display: inline-flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 600; color: #fff; text-decoration: none; background: rgba(255,255,255,.06); border: 1px solid var(--line); border-radius: 999px; padding: 10px 18px; transition: background .2s, border-color .2s; }
+  .contact .links a:hover { background: rgba(59,130,212,.2); border-color: rgba(147,197,253,.45); }
+  .contact .links svg.ic { width: 18px; height: 18px; color: var(--b200); }
+
+  /* lightbox */
+  .lb { position: fixed; inset: 0; z-index: 100; background: rgba(5,12,24,.92); display: none; align-items: center; justify-content: center; padding: 28px; cursor: zoom-out; }
+  .lb.open { display: flex; }
+  .lb img { max-width: 100%; max-height: 100%; border-radius: 10px; }
+  .lb button { position: absolute; top: 16px; right: 20px; font: 700 13px 'Montserrat', sans-serif; color: #fff; background: rgba(255,255,255,.12); border: 0; border-radius: 999px; padding: 8px 14px; cursor: pointer; }
+
+  .reveal { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } }
+
+  @media (max-width: 900px) {
+    .sidebar { display: none; }
+    .main { margin-right: 0; }
+    .topbar { display: flex; position: sticky; top: 0; z-index: 50; gap: 16px; overflow-x: auto; padding: 12px 18px; background: rgba(8,17,34,.95); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+    .topbar a { font-size: 12px; font-weight: 600; color: var(--t2); text-decoration: none; white-space: nowrap; }
+    .slide { min-height: auto; padding: 52px 20px; }
+    #inicio { padding-top: 36px; }
+    .h1 { font-size: 28px; } .h2 { font-size: 23px; }
+    .picks, .tabs, .stats, .ctx, .shots, .demo, .gains, .info, .roda { grid-template-columns: 1fr; }
+    .roda li:not(:last-child)::after { top: auto; bottom: -14px; right: auto; left: 34px; transform: rotate(135deg); }
+    .tabpanel { flex-direction: column; }
+    .line, .funnel { grid-template-columns: 1fr; gap: 12px; }
+    .line::before, .funnel::before { display: none; }
+    .line div, .fstep { display: grid; grid-template-columns: 50px 1fr; text-align: left; align-items: center; }
+    .line i, .fstep i { margin: 0; }
+    .line span, .fstep small { grid-column: 2; }
+    .info > div + div { border-left: 0; border-top: 1px solid #E3E9F2; }
+    .screen-img { height: 260px; }
+    .screen-img img { max-height: 232px; }
+    .page-badge { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Ícones (traço, 24px) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4"/><path d="M12 17h.01"/></symbol>
+  <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.3h6c0-1 .4-1.8 1-2.3A7 7 0 0 0 12 2z"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.5 3-5.5 6.5-5.5s6.5 2 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7"/><path d="M18 14.6c2.2.6 3.5 2.4 3.5 5.4"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
+  <symbol id="i-ruler" viewBox="0 0 24 24"><path d="M3 17 17 3l4 4L7 21l-4-4z"/><path d="m7 13 2 2"/><path d="m10 10 2 2"/><path d="m13 7 2 2"/></symbol>
+  <symbol id="i-archive" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9"/><path d="M10 13h4"/></symbol>
+  <symbol id="i-factory" viewBox="0 0 24 24"><path d="M3 21V10l6 4V10l6 4V5h6v16H3z"/><path d="M7 17h2"/><path d="M13 17h2"/></symbol>
+  <symbol id="i-funnel" viewBox="0 0 24 24"><path d="M3 4h18l-7 8v6l-4 2v-8L3 4z"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8"/><path d="M8 17h5"/></symbol>
+  <symbol id="i-kanban" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/><path d="M15 3v18"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></symbol>
+  <symbol id="i-compass" viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></symbol>
+  <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></symbol>
+  <symbol id="i-cycle" viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-15.5 6.2"/><path d="M3 12A9 9 0 0 1 18.5 5.8"/><path d="M18 2v4h-4"/><path d="M6 22v-4h4"/></symbol>
+  <symbol id="i-truck" viewBox="0 0 24 24"><path d="M1 4h14v12H1z"/><path d="M15 9h4l3 3v4h-7"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></symbol>
+</svg>
+
+<nav class="topbar" aria-label="Seções">
+  <a href="#inicio">Início</a><a href="#medicao">Medição digital</a><a href="#m-teste">Teste</a><a href="#maxos">Max OS</a><a href="#x-funil">Telas</a><a href="#contato">Contato</a>
+</nav>
+
+<nav class="sidebar" aria-label="Seções">
+  <div class="sb-logo"><b>Álvaro Moreira</b><span>Portfólio · meus trabalhos</span></div>
+  <div class="sb-sec">Início</div>
+  <a class="nav-item" href="#inicio">Meus trabalhos</a>
+  <div class="sb-sec">Projeto 1 · Medição digital</div>
+  <a class="nav-item" href="#medicao">Resumo</a>
+  <a class="nav-item" href="#m-contexto">Contexto</a>
+  <a class="nav-item" href="#m-uso">O app em uso</a>
+  <a class="nav-item" href="#m-teste">Teste: passa ou trava?</a>
+  <a class="nav-item" href="#m-processo">Processo e resultados</a>
+  <div class="sb-sec">Projeto 2 · Max OS</div>
+  <a class="nav-item" href="#maxos">Resumo</a>
+  <a class="nav-item" href="#x-funil">O funil no sistema</a>
+  <a class="nav-item" href="#x-equipe">As funções no funil</a>
+  <a class="nav-item" href="#x-resultados">Resultados</a>
+  <div class="sb-sec">Contato</div>
+  <a class="nav-item" href="#contato">Vamos conversar</a>
+</nav>
+
+<main class="main">
+
+  <!-- ═══ INÍCIO ═══ -->
+  <section class="slide" id="inicio">
+    <div class="wrap">
+      <div class="intro">
+        
+        <div class="avatar"><img src="assets/foto-alvaro.jpg" alt="Foto de Álvaro Moreira"></div>
+        <div><div class="eyebrow" style="margin:0">Álvaro Moreira · Portfólio</div><h1 class="h1">Meus <span>trabalhos</span></h1></div>
+      </div>
+      <div class="cvs">
+        <a class="cvbtn" href="curriculos/CV_Alvaro_Moreira_Gestao_Comercial.pdf" target="_blank" rel="noopener"><svg class="ic"><use href="#i-download"/></svg>Currículo · Gestão Comercial <small>PDF</small></a>
+        <a class="cvbtn" href="curriculos/CV_Alvaro_Moreira_Operacoes_Tecnologia.pdf" target="_blank" rel="noopener"><svg class="ic"><use href="#i-download"/></svg>Currículo · Operações e Tecnologia <small>PDF</small></a>
+      </div>
+      <div class="picks">
+        <a class="pick reveal" href="#medicao">
+          <img src="assets/med-divergencia.jpg" alt="">
+          <div><small>Projeto 1</small><b>Medição digital de obras</b><p>App de tablet que guia a medição e cruza cada medida com o projeto antes de ir para a fábrica.</p><span class="go">Ver projeto →</span></div>
+        </a>
+        <a class="pick reveal" href="#maxos">
+          <img src="assets/maxos-orcamentos.jpg" alt="">
+          <div><small>Projeto 2</small><b>Max OS — gestão da obra num único funil</b><p>Do orçamento à entrega: comercial, contrato, produção, compras e instalação no mesmo sistema.</p><span class="go">Ver projeto →</span></div>
+        </a>
+      </div>
+    </div>
+    <div class="page-badge">Portfólio · 2026</div>
+  </section>
+
+  <!-- ═══ PROJETO 1 ═══ -->
+  <section class="slide" id="medicao">
+    <div class="wrap">
+      <div class="eyebrow">Projeto 1</div>
+      <h2 class="h2">Medição digital <span>de obras</span></h2>
+      <p class="lead">Da medição em papel ao projeto conferido automaticamente — um app de tablet usado pelos medidores na obra.</p>
+      <div class="tabs" role="tablist" data-group="m">
+        <button class="tab on" role="tab" data-i="0"><span class="num"><svg class="ic"><use href="#i-alert"/></svg></span><span><b>O problema</b></span></button>
+        <button class="tab" role="tab" data-i="1"><span class="num"><svg class="ic"><use href="#i-bulb"/></svg></span><span><b>A solução</b></span></button>
+        <button class="tab" role="tab" data-i="2"><span class="num"><svg class="ic"><use href="#i-user"/></svg></span><span><b>Meu papel</b></span></button>
+      </div>
+      <div class="tabpanel" id="panel-m" role="tabpanel" aria-live="polite"></div>
+    </div>
+    <div class="page-badge">Projeto 1 · Resumo</div>
+  </section>
+
+  <section class="slide" id="m-contexto">
+    <div class="wrap">
+      <div class="eyebrow">Projeto 1 · Contexto</div>
+      <h2 class="h2">Sob medida: <span>um milímetro errado vira retrabalho</span></h2>
+      <div class="ctx reveal">
+        <div>
+          <p>Na Maxibell Portas e Janelas, cada esquadria é fabricada sob medida para um vão específico. Se a medida da obra chega errada, a peça é refeita — custo, atraso e cliente insatisfeito.</p>
+          <p>A medição era o ponto mais frágil do processo: dependia de papel, da letra e da atenção de quem media. Foi onde comecei.</p>
+          <div class="obra-tag"><svg class="ic"><use href="#i-ruler"/></svg><span>Nos próximos slides: a medição da obra de teste <b>PP-7001 · Residência Acácias</b> (fictícia, 6 esquadrias).</span></div>
+        </div>
+        <div class="thumbs">
+          <figure><img src="assets/foto-correr-vidro.jpg" alt="Porta de correr em vidro" loading="lazy"><figcaption>Porta de correr</figcaption></figure>
+          <figure><img src="assets/foto-pivotante.jpg" alt="Porta pivotante" loading="lazy"><figcaption>Pivotante</figcaption></figure>
+          <figure><img src="assets/foto-maximar.jpg" alt="Maxim-ar" loading="lazy"><figcaption>Maxim-ar</figcaption></figure>
+        </div>
+      </div>
+    </div>
+    <div class="page-badge">Projeto 1 · Contexto</div>
+  </section>
+
+  <section class="slide" id="m-uso">
+    <div class="wrap">
+      <div class="eyebrow">Projeto 1 · O app em uso</div>
+      <h2 class="h2">Quatro momentos da medição da <span>Residência Acácias</span></h2>
+      <span class="badge">Prints reais do app, rodando com a obra de teste</span>
+      <div class="shots">
+        <figure class="shot reveal"><button data-zoom="assets/med-lista.jpg" aria-label="Ampliar"><img src="assets/med-lista.jpg" alt="Lista de esquadrias da obra" loading="lazy"></button>
+          <div><h5><i>1</i>A proposta vira lista de medição</h5><p>O app lê a proposta comercial e monta a lista da obra, com tipo e medida de projeto de cada esquadria.</p></div></figure>
+        <figure class="shot reveal"><button data-zoom="assets/med-divergencia.jpg" aria-label="Ampliar"><img src="assets/med-divergencia.jpg" alt="Alerta de divergência de 36 mm" loading="lazy"></button>
+          <div><h5><i>2</i>A medida é cruzada com o projeto</h5><p>Digitou 1940 mm onde o esperado é 1976 mm? O app trava e pede confirmação.</p></div></figure>
+        <figure class="shot reveal"><button data-zoom="assets/med-revisao.jpg" aria-label="Ampliar"><img src="assets/med-revisao.jpg" alt="Revisão final" loading="lazy"></button>
+          <div><h5><i>3</i>Revisão antes de concluir</h5><p>Todas as medidas e campos técnicos numa tela. Faltou um campo obrigatório, não conclui.</p></div></figure>
+        <figure class="shot reveal"><button data-zoom="assets/med-progresso.jpg" aria-label="Ampliar"><img src="assets/med-progresso.jpg" alt="Progresso da obra" loading="lazy"></button>
+          <div><h5><i>4</i>Obra medida, pronta para projetos</h5><p>Ao final, PDF e arquivo de dados vão para a pasta da obra, onde a equipe de projetos recebe.</p></div></figure>
+      </div>
+      <p class="note">Clique em um print para ampliar. Obra e cliente fictícios.</p>
+    </div>
+    <div class="page-badge">Projeto 1 · Em uso</div>
+  </section>
+
+  <section class="slide" id="m-teste">
+    <div class="wrap">
+      <div class="eyebrow">Projeto 1 · Teste você mesmo</div>
+      <h2 class="h2">Projeto × medição: <span>passa ou trava?</span></h2>
+      <p class="lead">A janela J-01 tem projeto de 2000 × 1200 mm. Descontado o contramarco (24 mm), o vão esperado é 1976 × 1176 mm, com tolerância de 10 mm. Mude as medidas e veja o que o medidor veria.</p>
+      <div class="demo reveal">
+        <div>
+          <svg id="dz" viewBox="0 0 480 300" role="img" aria-label="Desenho do vão esperado e do vão medido"></svg>
+          <div class="legend"><span>Vão esperado pelo projeto</span><span class="m">Vão medido</span></div>
+        </div>
+        <div>
+          <div class="proj">
+            <div class="kv"><small>Projeto J-01</small><strong>2000 × 1200</strong> <em>mm</em></div>
+            <div class="kv"><small>Vão esperado</small><strong>1976 × 1176</strong> <em>mm</em></div>
+          </div>
+          <div class="field"><label for="inL">Largura medida <span>ref. 1976</span></label><div class="row"><input type="range" id="rL" min="1900" max="2050" aria-label="Largura medida"><input type="number" id="inL" min="1500" max="2500"></div></div>
+          <div class="field"><label for="inH">Altura medida <span>ref. 1176</span></label><div class="row"><input type="range" id="rH" min="1100" max="1250" aria-label="Altura medida"><input type="number" id="inH" min="900" max="1600"></div></div>
+          <div class="presets">
+            <button class="chipbtn" data-l="1975" data-h="1175">Medida certa</button>
+            <button class="chipbtn" data-l="1940" data-h="1175">Erro de digitação</button>
+            <button class="chipbtn" data-l="1976" data-h="1152">Vão menor que o projeto</button>
+          </div>
+          <div class="verdict" id="verdict" aria-live="polite"></div>
+        </div>
+      </div>
+      <p class="note">Simulação simplificada da regra real do app, que confere 3 larguras e 3 alturas de contramarco e de reboco em cada esquadria.</p>
+    </div>
+    <div class="page-badge">Projeto 1 · Teste</div>
+  </section>
+
+  <section class="slide" id="m-processo">
+    <div class="wrap">
+      <div class="eyebrow">Projeto 1 · Processo e resultados</div>
+      <h2 class="h2">Do vão à fábrica, <span>sem papel no meio</span></h2>
+      <p class="lead">Seis passos, dois deles com conferência automática (em azul).</p>
+      <div class="line reveal">
+        <div><i>1</i><b>Proposta importada</b><span>direto do sistema comercial</span></div>
+        <div><i>2</i><b>Medição guiada</b><span>uma pergunta por tela</span></div>
+        <div class="key"><i>3</i><b>Conferência na hora</b><span>medida × projeto</span></div>
+        <div><i>4</i><b>Projeto técnico</b><span>equipe de projetos</span></div>
+        <div class="key"><i>5</i><b>Validação</b><span>13 regras: projeto × medição</span></div>
+        <div><i>6</i><b>Fábrica</b><span>só o que foi aprovado</span></div>
+      </div>
+      <div class="sub-title">O que mudou na operação</div>
+      <ul class="gains reveal">
+        <li><span class="gi"><svg class="ic"><use href="#i-target"/></svg></span><div><b>Erro pego na obra</b><span>A divergência aparece com o medidor ainda no vão. Corrigir ali custa uma nova leitura, não uma peça refeita.</span></div></li>
+        <li><span class="gi"><svg class="ic"><use href="#i-users"/></svg></span><div><b>Todo medidor mede igual</b><span>O app impõe o mesmo roteiro e os mesmos critérios, não importa quem esteja medindo.</span></div></li>
+        <li><span class="gi"><svg class="ic"><use href="#i-archive"/></svg></span><div><b>Nada se perde</b><span>Cada medição fica registrada com fotos, croqui e histórico, pronta para a equipe de projetos.</span></div></li>
+        <li><span class="gi"><svg class="ic"><use href="#i-factory"/></svg></span><div><b>Fábrica recebe só o que foi conferido</b><span>O projeto técnico só segue para produção depois de passar nas 13 regras de validação.</span></div></li>
+      </ul>
+    </div>
+    <div class="page-badge">Projeto 1 · Processo</div>
+  </section>
+
+  <!-- ═══ PROJETO 2 ═══ -->
+  <section class="slide" id="maxos">
+    <div class="wrap">
+      <div class="eyebrow">Projeto 2</div>
+      <h2 class="h2">Max OS — <span>gestão da obra num único funil</span></h2>
+      <p class="lead">Um sistema próprio em que a venda e a obra andam pelo mesmo funil Kanban, do orçamento à finalização.</p>
+      <div class="tabs" role="tablist" data-group="x">
+        <button class="tab on" role="tab" data-i="0"><span class="num"><svg class="ic"><use href="#i-alert"/></svg></span><span><b>O problema</b></span></button>
+        <button class="tab" role="tab" data-i="1"><span class="num"><svg class="ic"><use href="#i-bulb"/></svg></span><span><b>A solução</b></span></button>
+        <button class="tab" role="tab" data-i="2"><span class="num"><svg class="ic"><use href="#i-user"/></svg></span><span><b>Meu papel</b></span></button>
+      </div>
+      <div class="tabpanel" id="panel-x" role="tabpanel" aria-live="polite"></div>
+    </div>
+    <div class="page-badge">Projeto 2 · Resumo</div>
+  </section>
+
+  <section class="slide" id="x-funil">
+    <div class="wrap">
+      <div class="eyebrow">Projeto 2 · O funil no sistema</div>
+      <h2 class="h2">Da venda à entrega, <span>clique em cada etapa</span></h2>
+      <p class="lead">A venda entra como orçamento, recebe follow-ups até fechar, vira contrato e segue como obra até a entrega, com o financeiro acompanhando cada etapa. As etapas em destaque mostram a tela real do Max OS.</p>
+      <div class="funnel" id="funnel"></div>
+      <div class="screen">
+        <div class="bar"><i></i><i></i><i></i><span id="mxUrl"></span><button id="mxPrev" aria-label="Etapa anterior">← Anterior</button><button id="mxNext" aria-label="Próxima etapa">Próxima →</button></div>
+        <button class="screen-img" id="mxWrap" aria-label="Ampliar print"><img id="mxImg" alt=""></button>
+        <div class="info">
+          <div><span class="ii"><svg class="ic"><use href="#i-eye"/></svg></span><div><h6>O que acontece aqui</h6><p id="mxOque"></p></div></div>
+          <div><span class="ii"><svg class="ic"><use href="#i-users"/></svg></span><div><h6>Quem usa</h6><p id="mxQuem"></p></div></div>
+          <div><span class="ii"><svg class="ic"><use href="#i-shield"/></svg></span><div><h6>O que o sistema garante</h6><p id="mxGarante"></p></div></div>
+        </div>
+      </div>
+      <p class="note">Prints reais do Max OS com dados de teste. No contrato, CPF, CNPJ e endereço foram mascarados; o restante é o modelo real gerado pelo sistema.</p>
+    </div>
+    <div class="page-badge">Projeto 2 · Funil</div>
+  </section>
+
+  <section class="slide" id="x-equipe">
+    <div class="wrap">
+      <div class="eyebrow">Projeto 2 · As funções no funil</div>
+      <h2 class="h2">Cada função <span>com a sua etapa no funil</span></h2>
+      <p class="lead">O processo foi estruturado para que cada função, do primeiro contato à instalação, trabalhe no mesmo sistema. O vendedor atende o cliente com o orçamento já precificado; depois de fechado, ele segue para medição, projeto e instalação sem trocar de ferramenta.</p>
+      <ul class="roda reveal">
+        <li><span class="gi"><svg class="ic"><use href="#i-phone"/></svg></span><small>Entrada</small><b>Pré-qualificação e atendimento</b><p>Recebe o contato, entende o que o cliente precisa e abre o orçamento no funil.</p></li>
+        <li><span class="gi"><svg class="ic"><use href="#i-tag"/></svg></span><small>Venda</small><b>Vendedor</b><p>Atende o cliente com o orçamento já precificado e conduz os follow-ups até o fechamento e o contrato.</p></li>
+        <li><span class="gi"><svg class="ic"><use href="#i-ruler"/></svg></span><small>Obra</small><b>Medidor</b><p>Mede cada vão no tablet; o app confere as medidas com o projeto antes de seguir.</p></li>
+        <li><span class="gi"><svg class="ic"><use href="#i-compass"/></svg></span><small>Projeto</small><b>Projetista</b><p>Fecha o projeto técnico com as medidas conferidas e libera para fábrica e compras.</p></li>
+        <li><span class="gi"><svg class="ic"><use href="#i-wrench"/></svg></span><small>Entrega</small><b>Instalador</b><p>Registra cada visita peça por peça até a obra ser entregue ao cliente.</p></li>
+      </ul>
+      <div class="roda-loop reveal"><svg class="ic"><use href="#i-cycle"/></svg><span>Cada função sabe a sua etapa e entrega para a próxima dentro do Max OS. Eu acompanho o andamento pelo mesmo funil e ajusto o processo quando algo trava.</span></div>
+    </div>
+    <div class="page-badge">Projeto 2 · Equipe</div>
+  </section>
+
+  <section class="slide" id="x-resultados">
+    <div class="wrap">
+      <div class="eyebrow">Projeto 2 · Resultados</div>
+      <h2 class="h2">Menos perguntas, <span>mais obra andando</span></h2>
+      <div class="stats reveal">
+        <div class="stat"><strong><em>+</em>100</strong><span>obras acompanhadas ao mesmo tempo</span></div>
+        <div class="stat"><strong><em>+</em>100</strong><span>orçamentos controlados no funil comercial</span></div>
+        <div class="stat"><strong>1</strong><span>funil único, do orçamento à finalização da obra</span></div>
+      </div>
+      <ul class="gains reveal" style="margin-top:34px">
+        <li><span class="gi"><svg class="ic"><use href="#i-funnel"/></svg></span><div><b>Nenhuma venda esquecida</b><span>Cada orçamento tem etapa e prazo; propostas enviadas viram follow-ups com temperatura e retorno.</span></div></li>
+        <li><span class="gi"><svg class="ic"><use href="#i-doc"/></svg></span><div><b>Contrato e cobrança sem retrabalho</b><span>O contrato nasce do orçamento aprovado, e o plano de cobrança nasce do contrato — cada parcela ligada a uma etapa da obra.</span></div></li>
+        <li><span class="gi"><svg class="ic"><use href="#i-kanban"/></svg></span><div><b>Visão única de mais de 100 obras</b><span>Em segundos se vê onde cada obra está e o que está parado.</span></div></li>
+        <li><span class="gi"><svg class="ic"><use href="#i-truck"/></svg></span><div><b>Do material à instalação, rastreado</b><span>Compras ligadas à obra e cada visita de instalação registrada peça por peça.</span></div></li>
+      </ul>
+    </div>
+    <div class="page-badge">Projeto 2 · Resultados</div>
+  </section>
+
+  <!-- ═══ CONTATO ═══ -->
+  <section class="slide contact" id="contato">
+    <div class="eyebrow">Contato</div>
+    <h2 class="h2">Vamos <span>conversar?</span></h2>
+    <p class="lead" style="margin-left:auto;margin-right:auto">Gestão comercial, operações e implantação de sistemas · Varginha, MG · presencial ou remoto.</p>
+    <div class="links">
+      <a href="mailto:alvaromoreira@outlook.com"><svg class="ic"><use href="#i-mail"/></svg>alvaromoreira@outlook.com</a>
+      <a href="https://www.linkedin.com/in/%C3%A1lvaro-moreira/" target="_blank" rel="noopener"><svg class="ic"><use href="#i-user"/></svg>linkedin.com/in/álvaro-moreira</a>
+    </div>
+    <div class="cvs" style="justify-content:center;margin-top:14px">
+        <a class="cvbtn" href="curriculos/CV_Alvaro_Moreira_Gestao_Comercial.pdf" target="_blank" rel="noopener"><svg class="ic"><use href="#i-download"/></svg>Currículo · Gestão Comercial <small>PDF</small></a>
+        <a class="cvbtn" href="curriculos/CV_Alvaro_Moreira_Operacoes_Tecnologia.pdf" target="_blank" rel="noopener"><svg class="ic"><use href="#i-download"/></svg>Currículo · Operações e Tecnologia <small>PDF</small></a>
+    </div>
+    <p class="note">Os prints usam uma obra e clientes fictícios. Nenhum dado real de cliente aparece nesta página.</p>
+  </section>
+</main>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Imagem ampliada"><button type="button">Fechar ✕</button><img alt=""></div>
+
+<script>
+  // ── sidebar highlight + reveal ──
+  const navItems = document.querySelectorAll('.nav-item');
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (e.isIntersecting) navItems.forEach((n) => n.classList.toggle('active', n.getAttribute('href') === '#' + e.target.id));
+  }), { threshold: 0.45 });
+  document.querySelectorAll('.slide').forEach((s) => io.observe(s));
+  const rv = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); rv.unobserve(e.target); } }), { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach((el) => rv.observe(el));
+
+  // ── resumo tabs ──
+  const resumo = {
+    m: [
+      { ic: 'i-alert', t: 'O problema', p: 'A medição era feita em papel. Campo esquecido, número ilegível ou medida fora do padrão só apareciam na fábrica ou na instalação — gerando retrabalho e visitas repetidas à obra.' },
+      { ic: 'i-bulb', t: 'A solução', p: 'Um app de tablet que guia o medidor pergunta por pergunta e cruza cada medida com o projeto na hora, travando o que estiver fora da tolerância. Depois, a validação confere o projeto técnico contra a medição antes da fábrica.' },
+      { ic: 'i-user', t: 'Meu papel', p: 'Desenhei o processo e as regras de conferência, desenvolvi o app (usando IA como ferramenta de programação) e conduzi a implantação com as equipes de medição e de projetos. Em uso em obras desde junho de 2026.' },
+    ],
+    x: [
+      { ic: 'i-alert', t: 'O problema', p: 'Orçamento, retorno ao cliente, contrato, compras e instalação viviam em planilhas e conversas soltas. Com mais de 100 obras e 100 orçamentos ao mesmo tempo, saber em que pé estava cada um exigia perguntar a várias pessoas.' },
+      { ic: 'i-bulb', t: 'A solução', p: 'Um funil Kanban único: cada orçamento vira obra e anda por etapas até a finalização, com follow-up, contrato, compras, financeiro e instalação ligados a ela.' },
+      { ic: 'i-user', t: 'Meu papel', p: 'Estruturei o processo comercial e operacional, com cada função na sua etapa do funil, e concebi a plataforma em que ele roda. Defini módulos, regras e prioridades, desenvolvi usando IA como ferramenta de programação e aprovo cada versão que vai para a operação.' },
+    ],
+  };
+  document.querySelectorAll('.tabs').forEach((tabs) => {
+    const g = tabs.dataset.group, panel = document.getElementById('panel-' + g);
+    const show = (i) => {
+      const r = resumo[g][i];
+      tabs.querySelectorAll('.tab').forEach((t, j) => { t.classList.toggle('on', i === j); t.setAttribute('aria-selected', i === j); });
+      panel.innerHTML = `<span class="big"><svg class="ic"><use href="#${r.ic}"/></svg></span><div><h4>${r.t}</h4><p>${r.p}</p>${i < 2 ? `<button class="next" data-n="${i + 1}">${resumo[g][i + 1].t} →</button>` : ''}</div>`;
+      panel.querySelector('.next')?.addEventListener('click', (e) => show(Number(e.target.dataset.n)));
+    };
+    tabs.addEventListener('click', (e) => { const t = e.target.closest('.tab'); if (t) show(Number(t.dataset.i)); });
+    show(0);
+  });
+
+  // ── lightbox ──
+  const lb = document.getElementById('lb'), lbImg = lb.querySelector('img');
+  const openLb = (src, alt) => { lbImg.src = src; lbImg.alt = alt || ''; lb.classList.add('open'); lb.querySelector('button').focus(); };
+  lb.addEventListener('click', () => lb.classList.remove('open'));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') lb.classList.remove('open'); });
+  document.querySelectorAll('[data-zoom]').forEach((b) => b.addEventListener('click', () => openLb(b.dataset.zoom, b.querySelector('img')?.alt)));
+
+  // ── demo: project × measurement ──
+  const REF = { L: 1976, H: 1176 }, TOL = 10;
+  const rL = document.getElementById('rL'), rH = document.getElementById('rH');
+  const inL = document.getElementById('inL'), inH = document.getElementById('inH');
+  const svg = document.getElementById('dz'), verdict = document.getElementById('verdict');
+
+  // Clean vector of a 2-leaf sliding window, sized to the measured opening.
+  function janela(x, y, w, h) {
+    const f = 9, half = w / 2;
+    const glass = (gx, gy, gw, gh) => `<rect x="${gx}" y="${gy}" width="${gw}" height="${gh}" fill="url(#vidro)"/><line x1="${gx + gw * .18}" y1="${gy + gh * .15}" x2="${gx + gw * .42}" y2="${gy + gh * .5}" stroke="rgba(255,255,255,.35)" stroke-width="2"/>`;
+    return `
+      <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="2" fill="#2B313B"/>
+      ${glass(x + f, y + f, half - f - 2, h - 2 * f)}
+      <rect x="${x + f}" y="${y + f}" width="${half - f - 2}" height="${h - 2 * f}" fill="none" stroke="#3A414D" stroke-width="5"/>
+      ${glass(x + half - 4, y + f + 2, half - f + 4, h - 2 * f - 4)}
+      <rect x="${x + half - 4}" y="${y + f + 2}" width="${half - f + 4}" height="${h - 2 * f - 4}" fill="none" stroke="#1F242C" stroke-width="5"/>
+      <rect x="${x + half + 6}" y="${y + h / 2 - 12}" width="4" height="24" rx="2" fill="#C9CED6"/>`;
+  }
+  function draw(L, H) {
+    const s = 0.165, cx = 215, cy = 132;
+    const rw = REF.L * s, rh = REF.H * s, mw = L * s, mh = H * s;
+    const dl = Math.abs(L - REF.L), dh = Math.abs(H - REF.H);
+    const okL = dl < TOL, okH = dh < TOL, col = okL && okH ? '#34D399' : '#FBBF24';
+    const x = cx - mw / 2, y = cy - mh / 2;
+    svg.innerHTML = `
+      <defs><linearGradient id="vidro" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#BFDBFE"/><stop offset="1" stop-color="#7FAEDB"/></linearGradient></defs>
+      ${janela(x, y, mw, mh)}
+      <rect x="${x - 3}" y="${y - 3}" width="${mw + 6}" height="${mh + 6}" rx="3" fill="none" stroke="${col}" stroke-width="3"/>
+      <rect x="${cx - rw / 2 - 3}" y="${cy - rh / 2 - 3}" width="${rw + 6}" height="${rh + 6}" fill="none" stroke="#93C5FD" stroke-width="2" stroke-dasharray="7 5"/>
+      <line x1="${x}" y1="${y + mh + 20}" x2="${x + mw}" y2="${y + mh + 20}" stroke="${okL ? '#34D399' : '#FBBF24'}" stroke-width="1.5"/>
+      <text x="${cx}" y="${y + mh + 38}" fill="#fff" font-size="13" font-weight="700" text-anchor="middle" font-family="Montserrat">${L} mm${dl ? ` (${L > REF.L ? '+' : '−'}${dl})` : ''}</text>
+      <line x1="${x + mw + 20}" y1="${y}" x2="${x + mw + 20}" y2="${y + mh}" stroke="${okH ? '#34D399' : '#FBBF24'}" stroke-width="1.5"/>
+      <text x="${x + mw + 28}" y="${cy + 4}" fill="#fff" font-size="13" font-weight="700" font-family="Montserrat">${H} mm</text>
+      <text x="${x + mw + 28}" y="${cy + 20}" fill="rgba(255,255,255,.55)" font-size="11" font-family="Montserrat">${dh ? `(${H > REF.H ? '+' : '−'}${dh})` : ''}</text>`;
+  }
+  function update(L, H) {
+    L = Math.round(Number(L) || 0); H = Math.round(Number(H) || 0);
+    rL.value = inL.value = L; rH.value = inH.value = H;
+    draw(L, H);
+    const dl = Math.abs(L - REF.L), dh = Math.abs(H - REF.H), bad = [];
+    if (dl >= TOL) bad.push(`Largura: ${dl} mm de diferença (medido ${L}, esperado ${REF.L})`);
+    if (dh >= TOL) bad.push(`Altura: ${dh} mm de diferença (medido ${H}, esperado ${REF.H})`);
+    if (!bad.length) {
+      verdict.className = 'verdict ok';
+      verdict.innerHTML = `<b>✓ Medida aprovada — o app segue</b><p>Diferença de ${dl} mm na largura e ${dh} mm na altura, dentro da tolerância de ${TOL} mm.</p>`;
+    } else {
+      verdict.className = 'verdict warn';
+      verdict.innerHTML = `<b>⚠ Divergência — o app trava aqui</b><p>O medidor só avança se confirmar a medida. O erro é resolvido no vão, não na fábrica.</p><ul>${bad.map((t) => `<li>• ${t}</li>`).join('')}</ul>`;
+    }
+  }
+  rL.addEventListener('input', () => update(rL.value, inH.value));
+  rH.addEventListener('input', () => update(inL.value, rH.value));
+  inL.addEventListener('change', () => update(inL.value, inH.value));
+  inH.addEventListener('change', () => update(inL.value, inH.value));
+  document.querySelectorAll('.presets .chipbtn').forEach((b) => b.addEventListener('click', () => update(b.dataset.l, b.dataset.h)));
+  update(1975, 1175);
+
+  // ── Max OS: clickable funnel drives the screen ──
+  const etapas = [
+    { nome: 'Orçamento', sub: 'pedido, preço, envio', url: 'max os · central de orçamentos', img: 'assets/maxos-orcamentos.jpg',
+      oque: 'Funil comercial: Solicitado → Pronto p/ preço → Pronto p/ envio → Enviado → Fechado. Cada card mostra o prazo da etapa. A Residência Acácias já está em Fechado.',
+      quem: 'Comercial e gestão.', garante: 'Nenhum pedido de orçamento fica parado sem dono ou sem prazo.' },
+    { nome: 'Follow-up', sub: 'retornos ao cliente', url: 'max os · follow-up comercial', img: 'assets/maxos-followup.jpg',
+      oque: 'Propostas enviadas viram follow-ups classificados por temperatura — frio, morno, quente — até fechar ou hibernar.',
+      quem: 'Comercial.', garante: 'Nenhum cliente fica sem retorno; o time sabe quem priorizar hoje.' },
+    { nome: 'Contrato', sub: 'gerado do orçamento', url: 'max os · formalização · contrato PP-7001', img: 'assets/maxos-contrato.jpg',
+      oque: 'O orçamento fechado vira contrato: cliente, valor, entrada e parcelas preenchidos pelo sistema no modelo jurídico padrão.',
+      quem: 'Comercial, ao fechar a venda.', garante: 'Nenhum contrato digitado à mão; condições iguais às da proposta.' },
+    { nome: 'Obras', sub: 'Kanban de produção', url: 'max os · central de obras', img: 'assets/maxos-central.jpg',
+      oque: 'Assinado o contrato, a obra entra no Kanban de produção: medição, contramarco, projeto, compras, montagem e instalação. A Residência Acácias está em Compras.',
+      quem: 'Gestão e toda a operação.', garante: 'Mais de 100 obras visíveis num quadro só: onde cada uma está e o que está parado.' },
+    { nome: 'Medição e projeto', sub: 'ver projeto 1' },
+    { nome: 'Compras', sub: 'perfis, vidros, acessórios', url: 'max os · obra PP-7001 · compras', img: 'assets/maxos-compras.jpg',
+      oque: 'Perfis recebidos, acessórios aguardando entrega, vidros com compra pendente — com fornecedor, datas e próximo passo. À direita, o fluxo da obra.',
+      quem: 'PCP e compras.', garante: 'A obra não vai para a montagem com material faltando.' },
+    { nome: 'Instalação', sub: 'diário por visita', url: 'max os · obra PP-7001 · instalação', img: 'assets/maxos-instalacao.jpg',
+      oque: 'Cada visita registra o que foi feito, o tempo gasto e o estado de cada esquadria: no vão, arrematada ou com pendência.',
+      quem: 'Equipe de instalação e gestão.', garante: 'Histórico completo da obra e pendências visíveis antes da entrega.' },
+    { nome: 'Financeiro', sub: 'acompanhamento da obra', url: 'max os · obra PP-7001 · financeiro', img: 'assets/maxos-financeiro.jpg',
+      oque: 'O plano de cobrança nasce do contrato: entrada de 50% paga via Pix, com comprovante, e o saldo só é liberado para cobrança depois da instalação.',
+      quem: 'Financeiro e gestão.', garante: 'Nenhum pagamento baixado sem comprovante e nenhuma cobrança antes da etapa certa da obra.' },
+    { nome: 'Entrega', sub: 'obra finalizada' },
+  ];
+  const funnel = document.getElementById('funnel');
+  funnel.innerHTML = etapas.map((e, i) => e.img
+    ? `<button class="fstep has" data-i="${i}" aria-label="Ver tela: ${e.nome}"><i>${i + 1}</i><b>${e.nome}</b><small>${e.sub}</small></button>`
+    : `<div class="fstep"><i>${i + 1}</i><b>${e.nome}</b><small>${e.sub}</small></div>`).join('');
+  const comTela = etapas.map((e, i) => (e.img ? i : -1)).filter((i) => i >= 0);
+  const mxImg = document.getElementById('mxImg');
+  let cur = comTela[0];
+  function showEtapa(i) {
+    cur = i; const e = etapas[i];
+    funnel.querySelectorAll('.fstep.has').forEach((b) => b.classList.toggle('on', Number(b.dataset.i) === i));
+    mxImg.src = e.img; mxImg.alt = `Print do Max OS: ${e.nome}`;
+    document.getElementById('mxUrl').textContent = `${i + 1}. ${e.nome} — ${e.url}`;
+    document.getElementById('mxOque').textContent = e.oque;
+    document.getElementById('mxQuem').textContent = e.quem;
+    document.getElementById('mxGarante').textContent = e.garante;
+    const k = comTela.indexOf(i);
+    document.getElementById('mxPrev').disabled = k === 0;
+    document.getElementById('mxNext').disabled = k === comTela.length - 1;
+  }
+  funnel.addEventListener('click', (ev) => { const b = ev.target.closest('.fstep.has'); if (b) showEtapa(Number(b.dataset.i)); });
+  document.getElementById('mxPrev').addEventListener('click', () => { const k = comTela.indexOf(cur); if (k > 0) showEtapa(comTela[k - 1]); });
+  document.getElementById('mxNext').addEventListener('click', () => { const k = comTela.indexOf(cur); if (k < comTela.length - 1) showEtapa(comTela[k + 1]); });
+  document.getElementById('mxWrap').addEventListener('click', () => openLb(mxImg.src, mxImg.alt));
+  showEtapa(cur);
+</script>
+</body>
+</html>
